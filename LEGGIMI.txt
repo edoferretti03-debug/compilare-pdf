@@ -1,0 +1,17 @@
+COMPILA PDF — versione installabile (PWA)
+
+Questa cartella contiene l'applicazione web:
+- index.html: applicazione
+- manifest.webmanifest e sw.js: installazione e uso offline dopo il primo accesso
+- pdf-lib.min.js: libreria locale per compilare i PDF
+- icone PNG e SVG: icona dell'app
+
+Per usarla:
+1. Pubblica l'intera cartella su un servizio di hosting statico con HTTPS.
+2. Apri l'indirizzo HTTPS su iPhone o Android.
+3. Crea il profilo. I dati restano nel browser del dispositivo.
+4. Seleziona un PDF compilabile, controlla gli abbinamenti e scarica il PDF.
+5. Android: usa “Installa app” o il menu del browser. iPhone/iPad: in Safari tocca Condividi e poi “Aggiungi alla schermata Home”.
+
+La cartella può essere aperta anche come pagina web, ma l'installazione e il funzionamento offline richiedono un indirizzo HTTPS (oppure localhost).
+Il profilo è salvato localmente nel browser senza cifratura o password; non usarlo su dispositivi condivisi. Questa versione non crea account e non carica i PDF su un server.
