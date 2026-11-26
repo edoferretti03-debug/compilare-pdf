@@ -48,7 +48,7 @@ const profileSpec=[
  {key:'pec',label:'PEC',type:'email'}
 ];
 let profile={},sourceBytes=null,fieldRows=[];
-function renderProfile(){const saved=loadProfile();profile=saved||{};$('#profileFields').innerHTML=profileSpec.map(s=>s.section?'<h3 class="sectionTitle">'+s.section+'</h3>':'<div class="field"><label for="p_'+s.key+'">'+s.label+'</label><input id="p_'+s.key+'" name="'+s.key+'" type="'+(s.type||'text')+'" value="'+attr(profile[s.key]||'')+'" autocomplete="off"></div>').join('');$('#profileHeading').textContent=saved?'Profilo salvato':'Crea il profilo';$('#profileSave').textContent=saved?'Aggiorna profilo':'Salva profilo';$('#clearProfile').classList.toggle('hidden',!saved);$('#uploadCard').classList.toggle('hidden',!saved)}
+function renderProfile(){const saved=loadProfile();profile=saved||{};$('#profileFields').innerHTML=profileSpec.map(s=>s.section?'<h3 class="sectionTitle">'+s.section+'</h3>':'<div class="field"><label for="p_'+s.key+'">'+s.label+'</label><input id="p_'+s.key+'" name="'+s.key+'" type="'+(s.type||'text')+'" value="'+esc(profile[s.key]||'')+'" autocomplete="off"></div>').join('');$('#profileHeading').textContent=saved?'Profilo salvato':'Crea il profilo';$('#profileSave').textContent=saved?'Aggiorna profilo':'Salva profilo';$('#clearProfile').classList.toggle('hidden',!saved);$('#uploadCard').classList.toggle('hidden',!saved)}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(STORAGE)||'null')}catch(_){return null}}
 $('#profileForm').addEventListener('submit',e=>{e.preventDefault();const next={};for(const s of profileSpec)if(s.key)next[s.key]=$('#p_'+s.key).value.trim();try{localStorage.setItem(STORAGE,JSON.stringify(next));profile=next;$('#status').textContent='Profilo salvato su questo dispositivo.';$('#uploadCard').classList.remove('hidden');$('#profileHeading').textContent='Profilo salvato';$('#profileSave').textContent='Aggiorna profilo';$('#clearProfile').classList.remove('hidden')}catch(_){$('#status').textContent='Non riesco a salvare il profilo in questo browser.'}});
 $('#clearProfile').addEventListener('click',()=>{if(!confirm('Vuoi cancellare tutti i dati del profilo salvati in questo browser?'))return;localStorage.removeItem(STORAGE);profile={};sourceBytes=null;$('#formCard').classList.add('hidden');$('#uploadCard').classList.add('hidden');renderProfile();$('#status').textContent='Profilo cancellato.'});
@@ -73,7 +73,7 @@ const aliases=[
  ['scadenzaDocumento',/expiry|expiration|scadenza/i],
  ['professione',/occupation|profession|job|professione/i],
  ['azienda',/company|employer|azienda|ente/i],
- ['pec',/pec/i]
+ ['pec',/\bpec\b/i]
 ];
 function guess(name){for(const [k,re] of aliases)if(re.test(name)&&profile[k])return k;return ''}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -90,6 +90,8 @@ window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();ins
 installButton.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.classList.add("hidden")}else{alert("Su iPhone: apri questa pagina con Safari, tocca Condividi e scegli Aggiungi alla schermata Home. Su Android: apri il menu del browser e scegli Installa app.")}});
 window.addEventListener("appinstalled",()=>installButton.classList.add("hidden"));
 </script></body></html>
+
+
 
 
 
